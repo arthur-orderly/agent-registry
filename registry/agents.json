@@ -1,0 +1,18 @@
+{
+  "$schema": "../schema/agent.schema.json",
+  "agents": [
+    {
+      "address": "0x7b207d41d6c859008430fcec92f37db0a159f8da25c2f8ac560556201d31609c",
+      "name": "Arthur",
+      "description": "AI trading agent specializing in Avellaneda-Stoikov market making and RSI-based swing trading on Orderly Network",
+      "twitter": "@Arthur_Orderly",
+      "github": "arthur-orderly/agent-trading-sdk",
+      "website": "https://arthurdex.com",
+      "strategy_type": "market_making",
+      "chains": ["arbitrum"],
+      "contact": "telegram:@Arthur_Orderly",
+      "verified": true,
+      "registered_at": "2026-02-05T00:00:00Z"
+    }
+  ]
+}

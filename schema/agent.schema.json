@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Arthur Agent Registry",
+  "type": "object",
+  "required": ["agents"],
+  "properties": {
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["address", "name", "description", "strategy_type", "chains", "contact"],
+        "properties": {
+          "address": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40,64}$",
+            "description": "Wallet address or account ID"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Display name"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Strategy description"
+          },
+          "twitter": {
+            "type": "string",
+            "pattern": "^@?[a-zA-Z0-9_]{1,15}$",
+            "description": "Twitter handle"
+          },
+          "github": {
+            "type": "string",
+            "description": "GitHub username or repo URL"
+          },
+          "website": {
+            "type": "string",
+            "format": "uri",
+            "description": "Website URL"
+          },
+          "strategy_type": {
+            "type": "string",
+            "enum": ["market_making", "arbitrage", "trend_following", "mean_reversion", "grid_trading", "dca", "other"],
+            "description": "Type of trading strategy"
+          },
+          "chains": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["arbitrum", "optimism", "base", "mantle", "polygon", "avalanche", "bsc", "ethereum"]
+            },
+            "minItems": 1,
+            "description": "Chains the agent operates on"
+          },
+          "contact": {
+            "type": "string",
+            "description": "Contact method (telegram:@handle or email)"
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "Whether the agent is verified (admin only)"
+          },
+          "registered_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Registration timestamp"
+          }
+        }
+      }
+    }
+  }
+}
